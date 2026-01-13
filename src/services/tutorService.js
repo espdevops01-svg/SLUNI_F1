@@ -394,6 +394,14 @@ const tutorService = {
     const response = await API.post("/withdrawals", withdrawalData);
     return response.data;
   },
+
+  // src/services/tutorService.js
+
+  getKuppiById: async (id) => {
+    // Use the /view endpoint that returns KuppiViewDto
+    const response = await API.get(`/kuppis/${id}/view`);
+    return response.data;
+  },
 };
 
 export default tutorService;
