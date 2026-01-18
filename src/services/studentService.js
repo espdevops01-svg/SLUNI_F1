@@ -8,43 +8,67 @@
 // //     return response.data;
 // //   },
 
-// //   // My University Kuppis
-// //   getMyUniversityKuppis: async () => {
-// //     const response = await API.get("/student/my-university-kuppis");
+// //   // My University
+// //   getMyUniversitySubjects: async () => {
+// //     const response = await API.get("/student/my-university-subjects");
 // //     return response.data;
 // //   },
 
-// //   // Explore Kuppis
+// //   getMyUniversityKuppis: async (subjectId) => {
+// //     const response = await API.get(
+// //       `/student/my-university-kuppis?subjectId=${subjectId}`
+// //     );
+// //     return response.data;
+// //   },
+
+// //   // Explore Other Universities
 // //   getAllUniversities: async () => {
 // //     const response = await API.get("/student/all-universities");
 // //     return response.data;
 // //   },
 
+// //   // Use student endpoints instead of admin endpoints
+// //   getUniversityById: async (universityId) => {
+// //     const response = await API.get(`/student/university/${universityId}`);
+// //     return response.data;
+// //   },
+
 // //   getDepartmentsByUniversity: async (universityId) => {
-// //     const response = await API.get(`/departments/university/${universityId}`);
+// //     const response = await API.get(`/student/departments/${universityId}`);
+// //     return response.data;
+// //   },
+
+// //   getDepartmentById: async (departmentId) => {
+// //     const response = await API.get(`/student/department/${departmentId}`);
 // //     return response.data;
 // //   },
 
 // //   getDegreesByDepartment: async (departmentId) => {
-// //     const response = await API.get(`/degrees/department/${departmentId}`);
+// //     const response = await API.get(`/student/degrees/${departmentId}`);
+// //     return response.data;
+// //   },
+
+// //   getDegreeById: async (degreeId) => {
+// //     const response = await API.get(`/student/degree/${degreeId}`);
 // //     return response.data;
 // //   },
 
 // //   getSubjectsByDegreeAndYear: async (degreeId, academicYear) => {
 // //     const response = await API.get(
-// //       `/subjects/degree/${degreeId}/year/${academicYear}`
+// //       `/student/subjects/${degreeId}/${academicYear}`
 // //     );
 // //     return response.data;
 // //   },
 
-// //   exploreKuppis: async (filters) => {
-// //     const params = new URLSearchParams();
+// //   getSubjectById: async (subjectId) => {
+// //     const response = await API.get(`/student/subject/${subjectId}`);
+// //     return response.data;
+// //   },
 
-// //     Object.entries(filters).forEach(([key, value]) => {
-// //       if (value) params.append(key, value);
-// //     });
-
-// //     const response = await API.get(`/student/explore-kuppis?${params}`);
+// //   getKuppisBySubject: async (subjectId) => {
+// //     const response = await API.get(
+// //       `/student/explore-kuppis?subjectId=${subjectId}`
+// //     );
 // //     return response.data;
 // //   },
 
@@ -53,11 +77,45 @@
 // //     const response = await API.get(`/kuppis/${id}/view`);
 // //     return response.data;
 // //   },
+
+// //   checkEnrollment: async (kuppiId) => {
+// //     const response = await API.get(`/enrollments/check/${kuppiId}`);
+// //     return response.data;
+// //   },
+
+// //   getPurchasedKuppis: async () => {
+// //     const response = await API.get("/student/purchased-kuppis");
+// //     return response.data;
+// //   },
+
+// //   createQuestion: async (questionData) => {
+// //     const response = await API.post("/questions", questionData);
+// //     return response.data;
+// //   },
+
+// //   getQuestionsByKuppi: async (kuppiId) => {
+// //     const response = await API.get(`/questions/kuppi/${kuppiId}`);
+// //     return response.data;
+// //   },
+
+// //   // New methods for rating
+// //   submitRating: async (kuppiId, rating) => {
+// //     const response = await API.post(`/reviews`, {
+// //       kuppiId,
+// //       rating,
+// //     });
+// //     return response.data;
+// //   },
+
+// //   getUserRating: async (kuppiId) => {
+// //     const response = await API.get(`/reviews/user/${kuppiId}`);
+// //     return response.data;
+// //   },
 // // };
 
 // // export default studentService;
 
-// // src/services/studentService.js
+// // src/services/studentService.js (updated)
 // import API from "./api";
 
 // const studentService = {
@@ -80,14 +138,22 @@
 //     return response.data;
 //   },
 
-//   // Explore Other Universities
+//   // Explore Other Universities - Use public endpoint
 //   getAllUniversities: async () => {
-//     const response = await API.get("/student/all-universities");
-//     return response.data;
+//     try {
+//       // Try the student endpoint first (for authenticated users)
+//       const response = await API.get("/student/all-universities");
+//       return response.data;
+//     } catch (error) {
+//       // If that fails, try the public endpoint
+//       const response = await API.get("/public/universities");
+//       return response.data;
+//     }
 //   },
 
+//   // Use student endpoints instead of admin endpoints
 //   getUniversityById: async (universityId) => {
-//     const response = await API.get(`/admin/universities/${universityId}`);
+//     const response = await API.get(`/student/university/${universityId}`);
 //     return response.data;
 //   },
 
@@ -97,7 +163,7 @@
 //   },
 
 //   getDepartmentById: async (departmentId) => {
-//     const response = await API.get(`/admin/departments/${departmentId}`);
+//     const response = await API.get(`/student/department/${departmentId}`);
 //     return response.data;
 //   },
 
@@ -107,7 +173,7 @@
 //   },
 
 //   getDegreeById: async (degreeId) => {
-//     const response = await API.get(`/admin/degrees/${degreeId}`);
+//     const response = await API.get(`/student/degree/${degreeId}`);
 //     return response.data;
 //   },
 
@@ -119,7 +185,7 @@
 //   },
 
 //   getSubjectById: async (subjectId) => {
-//     const response = await API.get(`/admin/subjects/${subjectId}`);
+//     const response = await API.get(`/student/subject/${subjectId}`);
 //     return response.data;
 //   },
 
@@ -135,11 +201,46 @@
 //     const response = await API.get(`/kuppis/${id}/view`);
 //     return response.data;
 //   },
+
+//   checkEnrollment: async (kuppiId) => {
+//     const response = await API.get(`/enrollments/check/${kuppiId}`);
+//     return response.data;
+//   },
+
+//   getPurchasedKuppis: async () => {
+//     const response = await API.get("/student/purchased-kuppis");
+//     return response.data;
+//   },
+
+//   createQuestion: async (questionData) => {
+//     const response = await API.post("/questions", questionData);
+//     return response.data;
+//   },
+
+//   getQuestionsByKuppi: async (kuppiId) => {
+//     const response = await API.get(`/questions/kuppi/${kuppiId}`);
+//     return response.data;
+//   },
+
+//   // New methods for rating
+//   submitRating: async (kuppiId, rating, comment) => {
+//     const response = await API.post(`/reviews`, {
+//       kuppiId,
+//       rating,
+//       comment,
+//     });
+//     return response.data;
+//   },
+
+//   getUserRating: async (kuppiId) => {
+//     const response = await API.get(`/reviews/user/${kuppiId}`);
+//     return response.data;
+//   },
 // };
 
 // export default studentService;
 
-// src/services/studentService.js
+// src/services/studentService.js (updated)
 import API from "./api";
 
 const studentService = {
@@ -162,9 +263,23 @@ const studentService = {
     return response.data;
   },
 
-  // Explore Other Universities
+  // Use public endpoints for registration
   getAllUniversities: async () => {
-    const response = await API.get("/student/all-universities");
+    const response = await API.get("/public/universities");
+    return response.data;
+  },
+
+  getDepartmentsByUniversity: async (universityId) => {
+    const response = await API.get(
+      `/public/departments/university/${universityId}`
+    );
+    return response.data;
+  },
+
+  getDegreesByDepartment: async (departmentId) => {
+    const response = await API.get(
+      `/public/degrees/department/${departmentId}`
+    );
     return response.data;
   },
 
@@ -174,18 +289,8 @@ const studentService = {
     return response.data;
   },
 
-  getDepartmentsByUniversity: async (universityId) => {
-    const response = await API.get(`/student/departments/${universityId}`);
-    return response.data;
-  },
-
   getDepartmentById: async (departmentId) => {
     const response = await API.get(`/student/department/${departmentId}`);
-    return response.data;
-  },
-
-  getDegreesByDepartment: async (departmentId) => {
-    const response = await API.get(`/student/degrees/${departmentId}`);
     return response.data;
   },
 
@@ -216,6 +321,41 @@ const studentService = {
   // Kuppi Details
   getKuppiById: async (id) => {
     const response = await API.get(`/kuppis/${id}/view`);
+    return response.data;
+  },
+
+  checkEnrollment: async (kuppiId) => {
+    const response = await API.get(`/enrollments/check/${kuppiId}`);
+    return response.data;
+  },
+
+  getPurchasedKuppis: async () => {
+    const response = await API.get("/student/purchased-kuppis");
+    return response.data;
+  },
+
+  createQuestion: async (questionData) => {
+    const response = await API.post("/questions", questionData);
+    return response.data;
+  },
+
+  getQuestionsByKuppi: async (kuppiId) => {
+    const response = await API.get(`/questions/kuppi/${kuppiId}`);
+    return response.data;
+  },
+
+  // New methods for rating
+  submitRating: async (kuppiId, rating, comment) => {
+    const response = await API.post(`/reviews`, {
+      kuppiId,
+      rating,
+      comment,
+    });
+    return response.data;
+  },
+
+  getUserRating: async (kuppiId) => {
+    const response = await API.get(`/reviews/user/${kuppiId}`);
     return response.data;
   },
 };
