@@ -213,10 +213,26 @@ const StudentKuppiQuestions = () => {
     }
   };
 
+  // const fetchQuestions = async () => {
+  //   try {
+  //     const data = await studentService.getQuestionsByKuppi(id);
+  //     setQuestions(data);
+  //   } catch (err) {
+  //     setError("Failed to fetch questions. Please try again.");
+  //     console.error(err);
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
+
+  // src/pages/StudentKuppiQuestions.jsx
+  // Update the fetchQuestions function around line where questions are set
+
   const fetchQuestions = async () => {
     try {
       const data = await studentService.getQuestionsByKuppi(id);
-      setQuestions(data);
+      // Ensure data is an array
+      setQuestions(Array.isArray(data) ? data : []);
     } catch (err) {
       setError("Failed to fetch questions. Please try again.");
       console.error(err);

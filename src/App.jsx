@@ -493,6 +493,7 @@ import KuppiDetail from "./pages/KuppiDetail";
 import StudentKuppiQuestions from "./pages/StudentKuppiQuestions";
 import PurchasedKuppis from "./pages/PurchasedKuppis";
 import Unauthorized from "./pages/Unauthorized";
+import StudentProfile from "./pages/StudentProfile";
 
 function App() {
   return (
@@ -523,6 +524,15 @@ function App() {
               element={
                 <ProtectedRoute adminOnly={true}>
                   <MasterData />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/student/profile"
+              element={
+                <ProtectedRoute studentOnly={true}>
+                  <StudentProfile />
                 </ProtectedRoute>
               }
             />

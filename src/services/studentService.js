@@ -122,6 +122,11 @@ const studentService = {
     const response = await API.get("/student/dashboard/recommendations");
     return response.data;
   },
+
+  getStudentProfile: async () => {
+    const response = await API.get("/student/profile");
+    return response.data;
+  },
 };
 
 export default studentService;

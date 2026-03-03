@@ -222,12 +222,42 @@ const StudentQuestions = () => {
     }
   }, [selectedKuppiId]);
 
+  // const fetchKuppis = async () => {
+  //   try {
+  //     const data = await tutorService.getKuppis();
+  //     setKuppis(data);
+  //     if (data.length > 0) {
+  //       setSelectedKuppiId(data[0].id);
+  //     }
+  //   } catch (err) {
+  //     setError("Failed to fetch Kuppis. Please try again.");
+  //     console.error(err);
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
+
+  // const fetchQuestions = async (kuppiId) => {
+  //   try {
+  //     const data = await tutorService.getUnansweredQuestions(kuppiId);
+  //     setQuestions(data);
+  //   } catch (err) {
+  //     setError("Failed to fetch questions. Please try again.");
+  //     console.error(err);
+  //   }
+  // };
+
+  // src/pages/StudentQuestions.jsx
+  // Update these functions around lines where kuppis and questions are set
+
   const fetchKuppis = async () => {
     try {
       const data = await tutorService.getKuppis();
-      setKuppis(data);
-      if (data.length > 0) {
-        setSelectedKuppiId(data[0].id);
+      // Ensure data is an array
+      const kuppisArray = Array.isArray(data) ? data : [];
+      setKuppis(kuppisArray);
+      if (kuppisArray.length > 0) {
+        setSelectedKuppiId(kuppisArray[0].id);
       }
     } catch (err) {
       setError("Failed to fetch Kuppis. Please try again.");
@@ -240,13 +270,13 @@ const StudentQuestions = () => {
   const fetchQuestions = async (kuppiId) => {
     try {
       const data = await tutorService.getUnansweredQuestions(kuppiId);
-      setQuestions(data);
+      // Ensure data is an array
+      setQuestions(Array.isArray(data) ? data : []);
     } catch (err) {
       setError("Failed to fetch questions. Please try again.");
       console.error(err);
     }
   };
-
   const handleAnswerClick = (questionId) => {
     setAnswerForm({ questionId, answer: "" });
     setShowAnswerForm(true);

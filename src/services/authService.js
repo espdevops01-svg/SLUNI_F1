@@ -17,9 +17,18 @@ const authService = {
     return response.data;
   },
 
-  // New method for upgrading student to tutor
-  upgradeToTutor: async (applicationData) => {
-    const response = await API.post("/auth/upgrade-to-tutor", applicationData);
+  // // New method for upgrading student to tutor
+  // upgradeToTutor: async (applicationData) => {
+  //   const response = await API.post("/auth/upgrade-to-tutor", applicationData);
+  //   return response.data;
+  // },
+
+  upgradeToTutor: async (formData) => {
+    const response = await API.post("/auth/upgrade-to-tutor", formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
     return response.data;
   },
 
